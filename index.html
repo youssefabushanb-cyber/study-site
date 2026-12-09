@@ -5,22 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>جدول المذاكرة</title>
 <style>
+  :root {
+    --bg: #fdfdf8;
+    --ink: #1b2a6b;
+    --accent: #b03030;
+    --card: #ffffff;
+    --border: #d7def2;
+    --border-soft: #e8eefc;
+    --border-dashed: #e3e8f5;
+    --muted: #7a84a8;
+    --done: #9aa3c0;
+    --bar-bg: #e8eefc;
+    --bar-fill: #1b2a6b;
+    --btn-active: #e8eefc;
+    --nearest-bg: #fdecec;
+    --nearest-border: #e8a0a0;
+    --input-bg: #ffffff;
+  }
+  html[data-theme="dark"] {
+    --bg: #12172b;
+    --ink: #dbe2ff;
+    --accent: #ff8a8a;
+    --card: #1c2340;
+    --border: #333e6b;
+    --border-soft: #2a3460;
+    --border-dashed: #2a3460;
+    --muted: #97a3cc;
+    --done: #6b76a3;
+    --bar-bg: #2a3460;
+    --bar-fill: #8fa6ff;
+    --btn-active: #2a3460;
+    --nearest-bg: #3d2436;
+    --nearest-border: #8a4a5e;
+    --input-bg: #161d38;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
-    background: #fdfdf8;
-    color: #1b2a6b;
+    background: var(--bg);
+    color: var(--ink);
     line-height: 1.7;
     padding: 16px 14px 40px;
     max-width: 640px;
     margin: 0 auto;
+    transition: background 0.25s ease, color 0.25s ease;
   }
   h1 {
     text-align: center;
     font-size: 26px;
-    color: #b03030;
+    color: var(--accent);
     margin: 8px 0 4px;
   }
+  .theme-row { text-align: center; margin-bottom: 10px; }
+  .theme-btn {
+    font: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 7px 18px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .theme-btn:active { background: var(--btn-active); }
   .day-title {
     text-align: center;
     font-size: 21px;
@@ -29,7 +78,7 @@
   }
   .day-date {
     text-align: center;
-    color: #7a84a8;
+    color: var(--muted);
     font-size: 14px;
     margin-bottom: 16px;
   }
@@ -44,29 +93,29 @@
     font-size: 17px;
     font-weight: bold;
     padding: 13px 8px;
-    border: 2px solid #1b2a6b;
+    border: 2px solid var(--ink);
     border-radius: 12px;
-    background: #fff;
-    color: #1b2a6b;
+    background: var(--card);
+    color: var(--ink);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .nav button:active { background: #e8eefc; }
+  .nav button:active { background: var(--btn-active); }
   .nav button:disabled {
     opacity: 0.35;
     cursor: default;
   }
-  .subject {
-    background: #fff;
-    border: 1px solid #d7def2;
+  .subject, .card {
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: 14px;
     padding: 14px 16px;
     margin-bottom: 14px;
   }
-  .subject h2 {
+  .subject h2, .card h2 {
     font-size: 19px;
     margin-bottom: 8px;
-    border-bottom: 2px solid #e8eefc;
+    border-bottom: 2px solid var(--border-soft);
     padding-bottom: 6px;
   }
   .topic {
@@ -74,7 +123,7 @@
     align-items: flex-start;
     gap: 12px;
     padding: 10px 0;
-    border-bottom: 1px dashed #e3e8f5;
+    border-bottom: 1px dashed var(--border-dashed);
     cursor: pointer;
   }
   .topic:last-child { border-bottom: none; }
@@ -83,23 +132,23 @@
     height: 28px;
     flex: 0 0 auto;
     margin-top: 2px;
-    accent-color: #1b2a6b;
+    accent-color: var(--ink);
     cursor: pointer;
   }
   .topic .text { flex: 1; }
   .topic .title { font-size: 17px; }
   .topic.done .title {
     text-decoration: line-through;
-    color: #9aa3c0;
+    color: var(--done);
   }
   .topic .meta {
     font-size: 13.5px;
-    color: #7a84a8;
+    color: var(--muted);
   }
   .summary {
     margin-top: 26px;
-    background: #fff;
-    border: 1px solid #d7def2;
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: 14px;
     padding: 14px 16px;
   }
@@ -117,13 +166,13 @@
   }
   .bar {
     height: 14px;
-    background: #e8eefc;
+    background: var(--bar-bg);
     border-radius: 8px;
     overflow: hidden;
   }
   .bar .fill {
     height: 100%;
-    background: #1b2a6b;
+    background: var(--bar-fill);
     border-radius: 8px;
     width: 0%;
     transition: width 0.3s ease;
@@ -132,14 +181,117 @@
     text-align: center;
     font-size: 18px;
     padding: 40px 16px;
-    color: #7a84a8;
+    color: var(--muted);
   }
   .hidden { display: none; }
+
+  /* عدّاد الامتحانات */
+  .exams { margin-bottom: 20px; }
+  .exam-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-bottom: 1px dashed var(--border-dashed);
+    border-radius: 10px;
+  }
+  .exam-row:last-child { border-bottom: none; }
+  .exam-row .exam-name { font-size: 16.5px; }
+  .exam-row .exam-when {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .exam-row.nearest {
+    background: var(--nearest-bg);
+    border: 1px solid var(--nearest-border);
+  }
+  .exam-row.nearest .exam-name { font-weight: bold; }
+  .exam-row.nearest .exam-when { color: var(--accent); }
+
+  /* مؤقت البومودورو */
+  .pomo { text-align: center; }
+  .pomo-mode {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 2px;
+  }
+  .pomo-mode.break { color: var(--accent); }
+  .pomo-time {
+    font-size: 64px;
+    font-weight: bold;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+  }
+  .pomo-btns {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .pomo-btns button {
+    flex: 1;
+    font: inherit;
+    font-size: 16.5px;
+    font-weight: bold;
+    padding: 12px 8px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pomo-btns button:active { background: var(--btn-active); }
+  .pomo-btns button.primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  /* ملاحظات اليوم */
+  .notes textarea {
+    width: 100%;
+    min-height: 96px;
+    font: inherit;
+    font-size: 16.5px;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    resize: vertical;
+  }
+  .notes textarea:focus {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+  }
 </style>
 </head>
 <body>
 
 <h1>جدول المذاكرة</h1>
+<div class="theme-row">
+  <button class="theme-btn" id="themeBtn" type="button">🌙 وضع ليلي</button>
+</div>
+
+<div class="card exams hidden" id="examsCard">
+  <h2>الامتحانات الجاية</h2>
+  <div id="examList"></div>
+</div>
+
+<div class="card pomo" id="pomoCard">
+  <h2>مؤقت المذاكرة</h2>
+  <div class="pomo-mode" id="pomoMode">تركيز</div>
+  <div class="pomo-time" id="pomoTime">25:00</div>
+  <div class="pomo-btns">
+    <button id="pomoStartBtn" class="primary" type="button">ابدأ</button>
+    <button id="pomoResetBtn" type="button">من الأول</button>
+  </div>
+</div>
+
 <div class="day-title" id="dayTitle"></div>
 <div class="day-date" id="dayDate"></div>
 
@@ -151,6 +303,11 @@
 <div id="dayContent"></div>
 <div class="empty hidden" id="emptyMsg"></div>
 
+<div class="card notes hidden" id="notesCard">
+  <h2>ملاحظات اليوم</h2>
+  <textarea id="dayNotes" placeholder="اكتب ملاحظاتك عن مذاكرة اليوم ده هنا... بتتحفظ لوحدها على موبايلك."></textarea>
+</div>
+
 <div class="summary hidden" id="summary">
   <h2>تقدمك في كل مادة</h2>
   <div id="progressList"></div>
@@ -159,25 +316,40 @@
 <script>
 "use strict";
 
+/* ===== الامتحانات: عدّل التواريخ والأسامي من هنا لو الجدول اتغير ===== */
+var EXAMS = [
+  { date: "2026-12-27", name: "هندسة النقل والمرور (1)" },
+  { date: "2026-12-29", name: "إدارة الموارد البشرية" },
+  { date: "2027-01-02", name: "هندسة جيوتقنية" },
+  { date: "2027-01-04", name: "منشآت معدنية (1)" },
+  { date: "2027-01-09", name: "هيدروليكا" },
+  { date: "2027-01-11", name: "تحليل منشآت بالحاسب الآلي" }
+];
+
 var STORAGE_KEY = "study-site-checked-v1";
+var NOTES_KEY = "study-site-notes-v1";
+var THEME_KEY = "study-site-theme-v1";
 var days = [];
 var currentIndex = 0;
-var checked = loadChecked();
+var checked = loadJSON(STORAGE_KEY);
+var notes = loadJSON(NOTES_KEY);
 
-function loadChecked() {
+function loadJSON(key) {
   try {
-    var raw = localStorage.getItem(STORAGE_KEY);
+    var raw = localStorage.getItem(key);
     return raw ? JSON.parse(raw) : {};
   } catch (e) {
     return {};
   }
 }
 
-function saveChecked() {
+function saveJSON(key, value) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(checked));
+    localStorage.setItem(key, JSON.stringify(value));
   } catch (e) { /* storage unavailable: ignore */ }
 }
+
+function saveChecked() { saveJSON(STORAGE_KEY, checked); }
 
 function topicKey(date, subjectName, topicTitle) {
   return date + "|" + subjectName + "|" + topicTitle;
@@ -190,6 +362,188 @@ function todayStr() {
   return d.getFullYear() + "-" + m + "-" + day;
 }
 
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+/* ===== الوضع الليلي ===== */
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("themeBtn").textContent =
+    theme === "dark" ? "☀️ وضع نهاري" : "🌙 وضع ليلي";
+}
+
+function initTheme() {
+  var saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch (e) { /* ignore */ }
+  if (saved === "dark" || saved === "light") {
+    applyTheme(saved);
+  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    applyTheme("dark");
+  } else {
+    applyTheme("light");
+  }
+}
+
+document.getElementById("themeBtn").addEventListener("click", function () {
+  var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
+});
+
+/* ===== عدّاد الامتحانات ===== */
+function daysUntil(dateStr) {
+  var parts = dateStr.split("-");
+  var target = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((target - today) / 86400000);
+}
+
+function renderExams() {
+  var upcoming = EXAMS
+    .map(function (exam) { return { name: exam.name, date: exam.date, left: daysUntil(exam.date) }; })
+    .filter(function (exam) { return exam.left >= 0; })
+    .sort(function (a, b) { return a.left - b.left; });
+
+  var card = document.getElementById("examsCard");
+  var list = document.getElementById("examList");
+  list.innerHTML = "";
+
+  if (upcoming.length === 0) {
+    card.classList.add("hidden");
+    return;
+  }
+
+  upcoming.forEach(function (exam, i) {
+    var when;
+    if (exam.left === 0) when = "النهاردة";
+    else if (exam.left === 1) when = "بكرة";
+    else if (exam.left === 2) when = "فاضل يومين";
+    else when = "فاضل " + exam.left + " يوم";
+
+    var row = el("div", "exam-row" + (i === 0 ? " nearest" : ""));
+    row.appendChild(el("span", "exam-name", exam.name));
+    row.appendChild(el("span", "exam-when", when));
+    list.appendChild(row);
+  });
+
+  card.classList.remove("hidden");
+}
+
+/* ===== مؤقت البومودورو: 25 دقيقة تركيز / 5 دقائق راحة ===== */
+var POMO_WORK = 25 * 60;
+var POMO_BREAK = 5 * 60;
+var pomo = { mode: "work", remaining: POMO_WORK, running: false, timerId: null, endAt: null };
+
+function pomoLabel() {
+  var m = Math.floor(pomo.remaining / 60);
+  var s = pomo.remaining % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function renderPomo() {
+  document.getElementById("pomoTime").textContent = pomoLabel();
+  var modeEl = document.getElementById("pomoMode");
+  modeEl.textContent = pomo.mode === "work" ? "تركيز" : "راحة";
+  modeEl.classList.toggle("break", pomo.mode === "break");
+  document.getElementById("pomoStartBtn").textContent = pomo.running ? "وقف" : "ابدأ";
+}
+
+function pomoBeep() {
+  try {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    var ctx = pomoBeep.ctx || (pomoBeep.ctx = new Ctx());
+    if (ctx.state === "suspended") ctx.resume();
+    [0, 0.25, 0.5].forEach(function (offset) {
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.25, ctx.currentTime + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.22);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(ctx.currentTime + offset);
+      osc.stop(ctx.currentTime + offset + 0.25);
+    });
+  } catch (e) { /* audio unavailable: ignore */ }
+}
+
+function pomoSwitch() {
+  pomo.mode = pomo.mode === "work" ? "break" : "work";
+  pomo.remaining = pomo.mode === "work" ? POMO_WORK : POMO_BREAK;
+  pomo.endAt = Date.now() + pomo.remaining * 1000;
+  pomoBeep();
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  renderPomo();
+}
+
+function pomoTick() {
+  pomo.remaining = Math.max(0, Math.round((pomo.endAt - Date.now()) / 1000));
+  if (pomo.remaining <= 0) {
+    pomoSwitch();
+    return;
+  }
+  renderPomo();
+}
+
+function pomoStartPause() {
+  if (pomo.running) {
+    pomo.remaining = Math.max(0, Math.round((pomo.endAt - Date.now()) / 1000));
+    clearInterval(pomo.timerId);
+    pomo.timerId = null;
+    pomo.running = false;
+  } else {
+    if (pomo.remaining <= 0) {
+      pomo.remaining = pomo.mode === "work" ? POMO_WORK : POMO_BREAK;
+    }
+    pomo.endAt = Date.now() + pomo.remaining * 1000;
+    pomo.timerId = setInterval(pomoTick, 250);
+    pomo.running = true;
+  }
+  renderPomo();
+}
+
+function pomoReset() {
+  clearInterval(pomo.timerId);
+  pomo.timerId = null;
+  pomo.running = false;
+  pomo.mode = "work";
+  pomo.remaining = POMO_WORK;
+  pomo.endAt = null;
+  renderPomo();
+}
+
+document.getElementById("pomoStartBtn").addEventListener("click", pomoStartPause);
+document.getElementById("pomoResetBtn").addEventListener("click", pomoReset);
+
+/* ===== ملاحظات اليوم ===== */
+document.getElementById("dayNotes").addEventListener("input", function () {
+  if (!days[currentIndex]) return;
+  var date = days[currentIndex].date;
+  if (this.value) {
+    notes[date] = this.value;
+  } else {
+    delete notes[date];
+  }
+  saveJSON(NOTES_KEY, notes);
+});
+
+function renderNotes() {
+  var card = document.getElementById("notesCard");
+  if (!days[currentIndex]) {
+    card.classList.add("hidden");
+    return;
+  }
+  document.getElementById("dayNotes").value = notes[days[currentIndex].date] || "";
+  card.classList.remove("hidden");
+}
+
+/* ===== جدول الأيام (السلوك الأصلي) ===== */
 function pickStartIndex() {
   var today = todayStr();
   for (var i = 0; i < days.length; i++) {
@@ -199,13 +553,6 @@ function pickStartIndex() {
     if (days[j].date > today) return j; /* nearest upcoming */
   }
   return days.length - 1; /* all passed: last day */
-}
-
-function el(tag, className, text) {
-  var node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text != null) node.textContent = text;
-  return node;
 }
 
 function renderDay() {
@@ -268,6 +615,7 @@ function renderDay() {
 
   document.getElementById("prevBtn").disabled = currentIndex <= 0;
   document.getElementById("nextBtn").disabled = currentIndex >= days.length - 1;
+  renderNotes();
 }
 
 function renderProgress() {
@@ -317,6 +665,7 @@ function showEmpty(message) {
   document.getElementById("dayDate").textContent = "";
   document.getElementById("nav").classList.add("hidden");
   document.getElementById("summary").classList.add("hidden");
+  document.getElementById("notesCard").classList.add("hidden");
   var msg = document.getElementById("emptyMsg");
   msg.textContent = message;
   msg.classList.remove("hidden");
@@ -328,6 +677,10 @@ document.getElementById("prevBtn").addEventListener("click", function () {
 document.getElementById("nextBtn").addEventListener("click", function () {
   if (currentIndex < days.length - 1) { currentIndex++; renderDay(); }
 });
+
+initTheme();
+renderExams();
+renderPomo();
 
 fetch("data.json")
   .then(function (res) {
