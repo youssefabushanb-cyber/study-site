@@ -56,7 +56,14 @@
     color: var(--accent);
     margin: 8px 0 4px;
   }
-  .theme-row { text-align: center; margin-bottom: 10px; }
+  .theme-row {
+    text-align: center;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
   .theme-btn {
     font: inherit;
     font-size: 15px;
@@ -70,6 +77,10 @@
     -webkit-tap-highlight-color: transparent;
   }
   .theme-btn:active { background: var(--btn-active); }
+  .theme-btn.editing {
+    background: var(--ink);
+    color: var(--bg);
+  }
   .day-title {
     text-align: center;
     font-size: 21px;
@@ -268,6 +279,149 @@
     outline: 2px solid var(--ink);
     outline-offset: 1px;
   }
+
+  /* ===== وضع تعديل الجدول ===== */
+  .muted-note {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .field {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    min-height: 48px;
+  }
+  .field:focus {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+  }
+  .field-label {
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 12px 0 5px;
+  }
+  .form-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .form-row .field { flex: 1; min-width: 0; }
+  .form-row .field-pages { flex: 0 0 104px; }
+  .btn-add, .btn-plain, .btn-danger {
+    font: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 14px;
+    min-height: 48px;
+    border-radius: 12px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-add {
+    width: 100%;
+    margin-top: 10px;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .btn-plain {
+    width: 100%;
+    margin-top: 10px;
+    border: 2px solid var(--ink);
+    background: var(--card);
+    color: var(--ink);
+  }
+  .btn-plain:active { background: var(--btn-active); }
+  .btn-danger {
+    width: 100%;
+    margin-top: 10px;
+    border: 2px solid var(--accent);
+    background: var(--card);
+    color: var(--accent);
+  }
+  .btn-small {
+    width: auto;
+    margin-top: 0;
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 15px;
+    flex: 0 0 auto;
+  }
+  .subject-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid var(--border-soft);
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+  .subject-head h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+  .topic-edit {
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--border-dashed);
+  }
+  .topic-edit-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .topic-edit-head input[type="checkbox"] {
+    width: 28px;
+    height: 28px;
+    accent-color: var(--ink);
+    cursor: pointer;
+  }
+  .add-form {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 2px solid var(--border-soft);
+  }
+  .edit-divider {
+    border: none;
+    border-top: 2px solid var(--border-soft);
+    margin: 18px 0 4px;
+  }
+  .json-box {
+    width: 100%;
+    min-height: 130px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    direction: ltr;
+    text-align: left;
+    color: var(--ink);
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    resize: vertical;
+  }
+  .json-box:focus {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+  }
+  .edit-msg {
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 10px;
+    min-height: 24px;
+  }
+  .edit-msg.error { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -275,6 +429,7 @@
 <h1>جدول المذاكرة</h1>
 <div class="theme-row">
   <button class="theme-btn" id="themeBtn" type="button">🌙 وضع ليلي</button>
+  <button class="theme-btn" id="editToggleBtn" type="button">✏️ تعديل الجدول</button>
 </div>
 
 <div class="card exams hidden" id="examsCard">
@@ -298,6 +453,41 @@
 <div class="nav hidden" id="nav">
   <button id="prevBtn" type="button">اليوم اللي قبله</button>
   <button id="nextBtn" type="button">بكرة</button>
+</div>
+
+<div class="card hidden" id="editCard">
+  <h2>تعديل الجدول</h2>
+  <p class="muted-note">التعديلات بتتحفظ على الموبايل / المتصفح ده بس. عشان تثبت على طول في الموقع، انسخ الجدول (JSON) من تحت وابعه لجارفس يثبّته.</p>
+  <p class="muted-note" id="dataSourceNote"></p>
+
+  <div id="currentDayEdit">
+    <label class="field-label" for="dayTitleInput">عنوان اليوم الحالي</label>
+    <input class="field" id="dayTitleInput" type="text">
+    <button class="btn-danger" id="deleteDayBtn" type="button">🗑️ حذف اليوم ده</button>
+  </div>
+
+  <hr class="edit-divider">
+
+  <label class="field-label" for="newDayDate">إضافة يوم جديد — اختار التاريخ</label>
+  <input class="field" id="newDayDate" type="date">
+  <label class="field-label" for="newDayTitle">عنوان اليوم</label>
+  <input class="field" id="newDayTitle" type="text" placeholder="هيتكتب لوحده لما تختار التاريخ">
+  <button class="btn-add" id="addDayBtn" type="button">+ إضافة اليوم</button>
+
+  <hr class="edit-divider">
+
+  <button class="btn-plain" id="exportBtn" type="button">📋 نسخ الجدول (JSON)</button>
+  <textarea class="json-box hidden" id="exportBox" readonly></textarea>
+
+  <button class="btn-plain" id="importToggleBtn" type="button">📥 استيراد جدول</button>
+  <div class="hidden" id="importArea">
+    <textarea class="json-box" id="importBox" placeholder="الصق الـ JSON هنا..."></textarea>
+    <button class="btn-add" id="importApplyBtn" type="button">تطبيق الاستيراد</button>
+  </div>
+
+  <div class="edit-msg" id="editMsg"></div>
+
+  <button class="btn-danger" id="resetBtn" type="button">↩️ استرجاع الجدول الأصلي</button>
 </div>
 
 <div id="dayContent"></div>
@@ -329,8 +519,11 @@ var EXAMS = [
 var STORAGE_KEY = "study-site-checked-v1";
 var NOTES_KEY = "study-site-notes-v1";
 var THEME_KEY = "study-site-theme-v1";
+var DATA_KEY = "study-site-data-v1";
 var days = [];
 var currentIndex = 0;
+var editMode = false;
+var usingLocalData = false;
 var checked = loadJSON(STORAGE_KEY);
 var notes = loadJSON(NOTES_KEY);
 
@@ -543,7 +736,138 @@ function renderNotes() {
   card.classList.remove("hidden");
 }
 
-/* ===== جدول الأيام (السلوك الأصلي) ===== */
+/* ===== بيانات الجدول: تحميل وحفظ وتعديل ===== */
+var WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+var MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+              "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+
+function arabicDayTitle(dateStr) {
+  var p = dateStr.split("-");
+  var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  return WEEKDAYS[d.getDay()] + " " + (+p[2]) + " " + MONTHS[+p[1] - 1];
+}
+
+function sortDays() {
+  days.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+}
+
+/* يتحقق من بنية الجدول وينضّفها. يرجع مصفوفة الأيام أو null لو البنية غلط. */
+function normalizeData(data) {
+  if (!data || !Array.isArray(data.days)) return null;
+  var out = [];
+  for (var i = 0; i < data.days.length; i++) {
+    var d = data.days[i];
+    if (!d || typeof d.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return null;
+    var day = {
+      date: d.date,
+      title: (typeof d.title === "string" && d.title.trim()) ? d.title : arabicDayTitle(d.date),
+      subjects: []
+    };
+    var subjects = Array.isArray(d.subjects) ? d.subjects : [];
+    for (var j = 0; j < subjects.length; j++) {
+      var s = subjects[j];
+      if (!s || typeof s.name !== "string" || !s.name.trim()) continue;
+      var subject = { name: s.name, topics: [] };
+      var topics = Array.isArray(s.topics) ? s.topics : [];
+      for (var k = 0; k < topics.length; k++) {
+        var t = topics[k];
+        if (!t || typeof t.title !== "string" || !t.title.trim()) continue;
+        subject.topics.push({
+          title: t.title,
+          file: t.file != null ? String(t.file) : "",
+          pages: t.pages != null ? String(t.pages) : ""
+        });
+      }
+      day.subjects.push(subject);
+    }
+    out.push(day);
+  }
+  out.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  return out;
+}
+
+function persistData() {
+  saveJSON(DATA_KEY, { days: days });
+  usingLocalData = true;
+  updateDataNote();
+}
+
+function updateDataNote() {
+  var note = document.getElementById("dataSourceNote");
+  if (!note) return;
+  note.textContent = usingLocalData
+    ? "انت شغال دلوقتي على نسخة معدّلة محفوظة على جهازك."
+    : "انت شغال دلوقتي على الجدول الأصلي. أول تعديل هيتحفظ على جهازك.";
+}
+
+function setEditMsg(text, isError) {
+  var msg = document.getElementById("editMsg");
+  msg.textContent = text || "";
+  msg.classList.toggle("error", !!isError);
+}
+
+/* --- عمليات التعديل (تُستخدم من الواجهة) --- */
+function addTopicTo(dayIdx, subjectIdx, topic) {
+  days[dayIdx].subjects[subjectIdx].topics.push(topic);
+  persistData();
+}
+
+function deleteTopicAt(dayIdx, subjectIdx, topicIdx) {
+  days[dayIdx].subjects[subjectIdx].topics.splice(topicIdx, 1);
+  persistData();
+}
+
+function addSubjectTo(dayIdx, name) {
+  days[dayIdx].subjects.push({ name: name, topics: [] });
+  persistData();
+}
+
+function deleteSubjectAt(dayIdx, subjectIdx) {
+  days[dayIdx].subjects.splice(subjectIdx, 1);
+  persistData();
+}
+
+/* يرجع رقم اليوم الجديد، أو -1 لو التاريخ موجود أصلًا (ويرجع رقمه في existingIndex) */
+function addDay(date, title) {
+  for (var i = 0; i < days.length; i++) {
+    if (days[i].date === date) return { added: false, index: i };
+  }
+  days.push({ date: date, title: title || arabicDayTitle(date), subjects: [] });
+  sortDays();
+  persistData();
+  for (var j = 0; j < days.length; j++) {
+    if (days[j].date === date) return { added: true, index: j };
+  }
+  return { added: true, index: days.length - 1 };
+}
+
+function deleteDayAt(dayIdx) {
+  days.splice(dayIdx, 1);
+  if (currentIndex > days.length - 1) currentIndex = Math.max(0, days.length - 1);
+  persistData();
+}
+
+function exportJSON() {
+  return JSON.stringify({ days: days }, null, 2);
+}
+
+/* يرجع true لو الاستيراد نجح */
+function applyImport(text) {
+  var parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch (e) {
+    return false;
+  }
+  var normalized = normalizeData(parsed);
+  if (!normalized) return false;
+  days = normalized;
+  persistData();
+  currentIndex = days.length ? pickStartIndex() : 0;
+  return true;
+}
+
+/* ===== جدول الأيام ===== */
 function pickStartIndex() {
   var today = todayStr();
   for (var i = 0; i < days.length; i++) {
@@ -555,14 +879,24 @@ function pickStartIndex() {
   return days.length - 1; /* all passed: last day */
 }
 
-function renderDay() {
-  var day = days[currentIndex];
-  document.getElementById("dayTitle").textContent = day.title || day.date;
-  document.getElementById("dayDate").textContent = day.date;
+function makeCheckbox(day, subject, topic) {
+  var key = topicKey(day.date, subject.name, topic.title);
+  var cb = document.createElement("input");
+  cb.type = "checkbox";
+  cb.checked = !!checked[key];
+  cb.addEventListener("change", function () {
+    if (cb.checked) {
+      checked[key] = true;
+    } else {
+      delete checked[key];
+    }
+    saveChecked();
+    renderProgress();
+  });
+  return cb;
+}
 
-  var container = document.getElementById("dayContent");
-  container.innerHTML = "";
-
+function renderDayNormal(day, container) {
   var subjects = day.subjects || [];
   if (subjects.length === 0) {
     container.appendChild(el("div", "empty", "مفيش مواد متسجلة في اليوم ده."));
@@ -581,18 +915,9 @@ function renderDay() {
       var key = topicKey(day.date, subject.name, topic.title);
       var label = el("label", "topic" + (checked[key] ? " done" : ""));
 
-      var cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.checked = !!checked[key];
+      var cb = makeCheckbox(day, subject, topic);
       cb.addEventListener("change", function () {
-        if (cb.checked) {
-          checked[key] = true;
-        } else {
-          delete checked[key];
-        }
-        saveChecked();
         label.classList.toggle("done", cb.checked);
-        renderProgress();
       });
 
       var textWrap = el("span", "text");
@@ -612,10 +937,153 @@ function renderDay() {
 
     container.appendChild(box);
   });
+}
+
+function textField(value, placeholder, className) {
+  var input = document.createElement("input");
+  input.type = "text";
+  input.className = "field" + (className ? " " + className : "");
+  input.value = value || "";
+  input.placeholder = placeholder;
+  return input;
+}
+
+function renderDayEdit(day, container) {
+  var dayIdx = currentIndex;
+  var subjects = day.subjects || [];
+
+  if (subjects.length === 0) {
+    container.appendChild(el("div", "empty", "مفيش مواد في اليوم ده لسه — ضيف أول مادة من تحت."));
+  }
+
+  subjects.forEach(function (subject, subjectIdx) {
+    var box = el("section", "subject");
+
+    var head = el("div", "subject-head");
+    head.appendChild(el("h2", null, subject.name));
+    var delSubjectBtn = el("button", "btn-danger btn-small", "حذف المادة");
+    delSubjectBtn.type = "button";
+    delSubjectBtn.addEventListener("click", function () {
+      if (!confirm("متأكد إنك عايز تحذف مادة «" + subject.name + "» من اليوم ده؟")) return;
+      deleteSubjectAt(dayIdx, subjectIdx);
+      renderAll();
+    });
+    head.appendChild(delSubjectBtn);
+    box.appendChild(head);
+
+    (subject.topics || []).forEach(function (topic, topicIdx) {
+      var row = el("div", "topic-edit");
+
+      var rowHead = el("div", "topic-edit-head");
+      rowHead.appendChild(makeCheckbox(day, subject, topic));
+      var delBtn = el("button", "btn-danger btn-small", "حذف");
+      delBtn.type = "button";
+      delBtn.addEventListener("click", function () {
+        if (!confirm("متأكد إنك عايز تحذف موضوع «" + topic.title + "»؟")) return;
+        deleteTopicAt(dayIdx, subjectIdx, topicIdx);
+        renderAll();
+      });
+      rowHead.appendChild(delBtn);
+      row.appendChild(rowHead);
+
+      var titleInput = textField(topic.title, "اسم الموضوع");
+      titleInput.addEventListener("change", function () {
+        var newTitle = titleInput.value.trim();
+        if (!newTitle) { titleInput.value = topic.title; return; }
+        /* انقل علامة الصح للاسم الجديد */
+        var oldKey = topicKey(day.date, subject.name, topic.title);
+        var newKey = topicKey(day.date, subject.name, newTitle);
+        if (checked[oldKey]) {
+          delete checked[oldKey];
+          checked[newKey] = true;
+          saveChecked();
+        }
+        topic.title = newTitle;
+        persistData();
+        renderProgress();
+      });
+      row.appendChild(titleInput);
+
+      var metaRow = el("div", "form-row");
+      var fileInput = textField(topic.file, "اسم الملف");
+      fileInput.addEventListener("change", function () {
+        topic.file = fileInput.value.trim();
+        persistData();
+      });
+      var pagesInput = textField(topic.pages, "الصفحات", "field-pages");
+      pagesInput.addEventListener("change", function () {
+        topic.pages = pagesInput.value.trim();
+        persistData();
+      });
+      metaRow.appendChild(fileInput);
+      metaRow.appendChild(pagesInput);
+      row.appendChild(metaRow);
+
+      box.appendChild(row);
+    });
+
+    /* نموذج إضافة موضوع */
+    var form = el("div", "add-form");
+    var newTitle = textField("", "موضوع جديد");
+    form.appendChild(newTitle);
+    var newMeta = el("div", "form-row");
+    var newFile = textField("", "اسم الملف");
+    var newPages = textField("", "الصفحات", "field-pages");
+    newMeta.appendChild(newFile);
+    newMeta.appendChild(newPages);
+    form.appendChild(newMeta);
+    var addBtn = el("button", "btn-add", "+ إضافة موضوع");
+    addBtn.type = "button";
+    addBtn.addEventListener("click", function () {
+      var title = newTitle.value.trim();
+      if (!title) { alert("اكتب اسم الموضوع الأول."); newTitle.focus(); return; }
+      addTopicTo(dayIdx, subjectIdx, {
+        title: title,
+        file: newFile.value.trim(),
+        pages: newPages.value.trim()
+      });
+      renderAll();
+    });
+    form.appendChild(addBtn);
+    box.appendChild(form);
+
+    container.appendChild(box);
+  });
+
+  /* نموذج إضافة مادة */
+  var addSubjectBox = el("section", "subject");
+  var newSubjectName = textField("", "اسم مادة جديدة");
+  addSubjectBox.appendChild(newSubjectName);
+  var addSubjectBtn = el("button", "btn-add", "+ إضافة مادة لليوم ده");
+  addSubjectBtn.type = "button";
+  addSubjectBtn.addEventListener("click", function () {
+    var name = newSubjectName.value.trim();
+    if (!name) { alert("اكتب اسم المادة الأول."); newSubjectName.focus(); return; }
+    addSubjectTo(dayIdx, name);
+    renderAll();
+  });
+  addSubjectBox.appendChild(addSubjectBtn);
+  container.appendChild(addSubjectBox);
+}
+
+function renderDay() {
+  var day = days[currentIndex];
+  document.getElementById("dayTitle").textContent = day.title || day.date;
+  document.getElementById("dayDate").textContent = day.date;
+
+  var container = document.getElementById("dayContent");
+  container.innerHTML = "";
+
+  if (editMode) {
+    renderDayEdit(day, container);
+  } else {
+    renderDayNormal(day, container);
+  }
 
   document.getElementById("prevBtn").disabled = currentIndex <= 0;
   document.getElementById("nextBtn").disabled = currentIndex >= days.length - 1;
   renderNotes();
+  renderEditTools();
 }
 
 function renderProgress() {
@@ -663,12 +1131,29 @@ function renderProgress() {
 function showEmpty(message) {
   document.getElementById("dayTitle").textContent = "";
   document.getElementById("dayDate").textContent = "";
+  document.getElementById("dayContent").innerHTML = "";
   document.getElementById("nav").classList.add("hidden");
   document.getElementById("summary").classList.add("hidden");
   document.getElementById("notesCard").classList.add("hidden");
   var msg = document.getElementById("emptyMsg");
   msg.textContent = message;
   msg.classList.remove("hidden");
+  renderEditTools();
+}
+
+function renderAll() {
+  if (days.length === 0) {
+    showEmpty(editMode
+      ? "الجدول فاضي — ضيف أول يوم من كارت «تعديل الجدول» اللي فوق."
+      : "الجدول فاضي لسه — دوس «تعديل الجدول» وضيف أيام ومواضيع، أو املأ ملف data.json.");
+    return;
+  }
+  document.getElementById("emptyMsg").classList.add("hidden");
+  document.getElementById("nav").classList.remove("hidden");
+  if (currentIndex > days.length - 1) currentIndex = days.length - 1;
+  if (currentIndex < 0) currentIndex = 0;
+  renderDay();
+  renderProgress();
 }
 
 document.getElementById("prevBtn").addEventListener("click", function () {
@@ -678,31 +1163,168 @@ document.getElementById("nextBtn").addEventListener("click", function () {
   if (currentIndex < days.length - 1) { currentIndex++; renderDay(); }
 });
 
+/* ===== واجهة وضع التعديل ===== */
+function renderEditTools() {
+  var card = document.getElementById("editCard");
+  card.classList.toggle("hidden", !editMode);
+  var day = days[currentIndex];
+  document.getElementById("currentDayEdit").classList.toggle("hidden", !day);
+  if (day) {
+    var titleInput = document.getElementById("dayTitleInput");
+    if (document.activeElement !== titleInput) {
+      titleInput.value = day.title || "";
+    }
+  }
+  updateDataNote();
+}
+
+document.getElementById("editToggleBtn").addEventListener("click", function () {
+  editMode = !editMode;
+  this.textContent = editMode ? "✅ خلصت تعديل" : "✏️ تعديل الجدول";
+  this.classList.toggle("editing", editMode);
+  setEditMsg("");
+  renderAll();
+});
+
+document.getElementById("dayTitleInput").addEventListener("change", function () {
+  var day = days[currentIndex];
+  if (!day) return;
+  var title = this.value.trim();
+  if (!title) { this.value = day.title || ""; return; }
+  day.title = title;
+  persistData();
+  document.getElementById("dayTitle").textContent = title;
+});
+
+document.getElementById("deleteDayBtn").addEventListener("click", function () {
+  var day = days[currentIndex];
+  if (!day) return;
+  if (!confirm("متأكد إنك عايز تحذف يوم «" + (day.title || day.date) + "» بكل مواده ومواضيعه؟")) return;
+  deleteDayAt(currentIndex);
+  setEditMsg("اتحذف اليوم.");
+  renderAll();
+});
+
+document.getElementById("newDayDate").addEventListener("change", function () {
+  if (this.value) {
+    document.getElementById("newDayTitle").value = arabicDayTitle(this.value);
+  }
+});
+
+document.getElementById("addDayBtn").addEventListener("click", function () {
+  var date = document.getElementById("newDayDate").value;
+  var title = document.getElementById("newDayTitle").value.trim();
+  if (!date) { alert("اختار تاريخ اليوم الأول."); return; }
+  var result = addDay(date, title);
+  currentIndex = result.index;
+  if (!result.added) {
+    alert("اليوم ده موجود أصلًا في الجدول — وديتك ليه.");
+  } else {
+    setEditMsg("اتضاف يوم «" + (title || arabicDayTitle(date)) + "». ضيف مواده من تحت.");
+    document.getElementById("newDayDate").value = "";
+    document.getElementById("newDayTitle").value = "";
+  }
+  renderAll();
+});
+
+document.getElementById("exportBtn").addEventListener("click", function () {
+  var json = exportJSON();
+  var box = document.getElementById("exportBox");
+  function showBox() {
+    box.value = json;
+    box.classList.remove("hidden");
+    box.focus();
+    box.select();
+    setEditMsg("انسخ النص اللي ظهر ده وابعه لجارفس.");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(json).then(function () {
+      box.classList.add("hidden");
+      setEditMsg("اتنسخ الجدول ✅ الصقه في رسالة وابعه لجارفس يثبّته.");
+    }, showBox);
+  } else {
+    showBox();
+  }
+});
+
+document.getElementById("importToggleBtn").addEventListener("click", function () {
+  document.getElementById("importArea").classList.toggle("hidden");
+});
+
+document.getElementById("importApplyBtn").addEventListener("click", function () {
+  var text = document.getElementById("importBox").value.trim();
+  if (!text) { setEditMsg("الصق الـ JSON الأول.", true); return; }
+  if (!confirm("الاستيراد هيستبدل الجدول الحالي كله. متأكد؟")) return;
+  if (applyImport(text)) {
+    document.getElementById("importArea").classList.add("hidden");
+    document.getElementById("importBox").value = "";
+    setEditMsg("تم الاستيراد ✅ الجدول اتحدّث واتحفظ على جهازك.");
+    renderAll();
+  } else {
+    setEditMsg("الـ JSON مش سليم — اتأكد إنك ناسخه كامل وإن بنيته زي ما هي (days وجواها date وsubjects وtopics).", true);
+  }
+});
+
+document.getElementById("resetBtn").addEventListener("click", function () {
+  if (!confirm("ده هيمسح كل تعديلاتك المحفوظة على الجهاز ويرجع للجدول الأصلي. متأكد؟")) return;
+  try { localStorage.removeItem(DATA_KEY); } catch (e) { /* ignore */ }
+  usingLocalData = false;
+  fetchOriginal(function (ok) {
+    if (ok) {
+      setEditMsg("رجعنا للجدول الأصلي.");
+    } else {
+      setEditMsg("مش قادر أقرأ الجدول الأصلي دلوقتي — اتأكد من النت وحاول تاني.", true);
+    }
+    renderAll();
+  });
+});
+
+/* ===== تحميل الجدول: نسخة الجهاز الأول، وإلا data.json ===== */
+function fetchOriginal(done) {
+  fetch("data.json", { cache: "no-store" })
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      var normalized = normalizeData(data);
+      days = normalized || [];
+      currentIndex = days.length ? pickStartIndex() : 0;
+      done(true);
+    })
+    .catch(function () {
+      done(false);
+    });
+}
+
+function loadSchedule() {
+  var local = null;
+  try {
+    var raw = localStorage.getItem(DATA_KEY);
+    if (raw) local = normalizeData(JSON.parse(raw));
+  } catch (e) { local = null; }
+
+  if (local) {
+    days = local;
+    usingLocalData = true;
+    currentIndex = days.length ? pickStartIndex() : 0;
+    renderAll();
+    return;
+  }
+
+  fetchOriginal(function (ok) {
+    if (!ok && days.length === 0) {
+      showEmpty("مش قادر أقرأ ملف data.json — اتأكد إنه موجود جنب الصفحة وإن صيغته سليمة. أو دوس «تعديل الجدول» وابنِ جدولك من الصفر.");
+      return;
+    }
+    renderAll();
+  });
+}
+
 initTheme();
 renderExams();
 renderPomo();
-
-fetch("data.json")
-  .then(function (res) {
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    return res.json();
-  })
-  .then(function (data) {
-    days = (data && Array.isArray(data.days)) ? data.days : [];
-    days = days.filter(function (d) { return d && d.date; });
-    days.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
-    if (days.length === 0) {
-      showEmpty("الجدول فاضي لسه — املأ ملف data.json بالأيام والمواضيع وهيظهر هنا.");
-      return;
-    }
-    document.getElementById("nav").classList.remove("hidden");
-    currentIndex = pickStartIndex();
-    renderDay();
-    renderProgress();
-  })
-  .catch(function () {
-    showEmpty("مش قادر أقرأ ملف data.json — اتأكد إنه موجود جنب الصفحة وإن صيغته سليمة.");
-  });
+loadSchedule();
 </script>
 </body>
 </html>
