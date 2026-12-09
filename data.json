@@ -1,1 +1,673 @@
-{"_شرح":{"إزاي تضيف مادة أو موضوع":"بنفس الطريقة: انسخ كتلة مادة أو موضوع والصقها في مكانها وغيّر الاسم. خلي اسم المادة ثابت في كل الأيام (نفس الكتابة بالظبط) عشان شريط التقدم يجمعها صح.","إزاي تضيف يوم":"انسخ كتلة يوم كاملة من { لحد } والصقها بعد آخر يوم، وغيّر التاريخ والعنوان والمواد. ما تنساش الفاصلة بين كل يوم والتاني.","إيه الملف ده":"ده ملف الجدول اللي الصفحة بتقرأ منه. املأه بالأيام والمواد والمواضيع من الملازم، والصفحة هتعرض يوم النهاردة تلقائيًا.","تركيب الملف":"الملف فيه قائمة اسمها days، وكل عنصر فيها يوم واحد. كل يوم فيه: date (التاريخ بصيغة سنة-شهر-يوم، مثال 2026-12-10)، و title (اسم اليوم اللي هيظهر، مثال: الخميس 10 ديسمبر)، و subjects (قائمة المواد). كل مادة فيها: name (اسم المادة) و topics (قائمة المواضيع). كل موضوع فيه: title (اسم الموضوع)، و file (اسم الملف أو الملزمة)، و pages (أرقام الصفحات، مثال: 1-12).","ملحوظة":"الأيام اللي تحت دي أمثلة بس — امسحها أو عدّل عليها براحتك. علامات الصح بتتحفظ على الموبايل نفسه، فلو غيّرت اسم موضوع بعد ما علّمت عليه، العلامة هتروح."},"days":[{"date":"2026-12-10","subjects":[{"name":"نقل ومرور","topics":[{"file":"061_Transportation_Engineering_1.pdf","pages":"1-12","title":"مثال: مقدمة هندسة النقل"},{"file":"062_Traffic_Engineering.pdf","pages":"1-10","title":"مثال: خصائص المرور"}]},{"name":"جيوتقنية","topics":[{"file":"1-_Soil.pdf","pages":"1-15","title":"مثال: خواص التربة الأساسية"},{"file":"1-_Soil.pdf","pages":"16-25","title":"مثال: تصنيف التربة"}]}],"title":"الخميس 10 ديسمبر"},{"date":"2026-12-11","subjects":[{"name":"نقل ومرور","topics":[{"file":"062_Traffic_Engineering.pdf","pages":"11-20","title":"مثال: دراسات حجم المرور"},{"file":"063_Parking__Traffic_Engineering.pdf","pages":"1-8","title":"مثال: أماكن الانتظار"}]},{"name":"جيوتقنية","topics":[{"file":"CHAPTER_-5-Water-in-soil.pdf","pages":"1-14","title":"مثال: المياه في التربة"},{"file":"CHAPTER-6-permeability.pdf","pages":"1-12","title":"مثال: النفاذية"}]}],"title":"الجمعة 11 ديسمبر"}]}
+{
+  "_شرح": "الجدول مليان جاهز من خطة المذاكرة. كل يوم فيه مواد ومواضيع، وكل موضوع جنبه اسم الملف. خانة pages فاضية، املاها برقم الصفحات من الملزمة لو حبيت. تقدر تعدل من الموقع نفسه بزر تعديل الجدول.",
+  "days": [
+    {
+      "date": "2026-12-10",
+      "title": "الخميس 10 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "محاضرة نقل ومرور 1",
+              "file": "1-.pdf",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "جيوتقنية",
+          "topics": [
+            {
+              "title": "Soil 1",
+              "file": "1-_Soil.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "title": "الجمعة 11 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "محاضرة نقل ومرور 2",
+              "file": "2-.pdf",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "جيوتقنية",
+          "topics": [
+            {
+              "title": "Soil 2",
+              "file": "2-_Soil.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "title": "السبت 12 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "Transportation Engineering 1",
+              "file": "061_Transportation_Engineering_1.pdf",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "جيوتقنية",
+          "topics": [
+            {
+              "title": "Soil 3",
+              "file": "3-_Soil.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "title": "الأحد 13 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "Transportation Engineering 2",
+              "file": "061_Transportation_Engineering_2.pdf",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "جيوتقنية",
+          "topics": [
+            {
+              "title": "Water in Soil",
+              "file": "CHAPTER_-5-Water-in-soil.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "title": "الاثنين 14 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "Traffic Engineering",
+              "file": "062_Traffic_Engineering.pdf",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "جيوتقنية",
+          "topics": [
+            {
+              "title": "Permeability",
+              "file": "CHAPTER-6-permeability.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "title": "الثلاثاء 15 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "Parking",
+              "file": "063_Parking__Traffic_Engineering.pdf",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "جيوتقنية",
+          "topics": [
+            {
+              "title": "Stresses due to Loads",
+              "file": "Chapter_7_Stresses_due_to_Loads.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "title": "الأربعاء 16 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "Traffic Signals",
+              "file": "064_taffic_signals.pdf",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "جيوتقنية",
+          "topics": [
+            {
+              "title": "Flow Net",
+              "file": "water_in_soil___permeability___Flow_net.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "الخميس 17 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "مراجعة وحل أمثلة (1)",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "منشآت معدنية",
+          "topics": [
+            {
+              "title": "Steel 1",
+              "file": "1-_Steel.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "الجمعة 18 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "مراجعة وحل أمثلة (2)",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "منشآت معدنية",
+          "topics": [
+            {
+              "title": "Steel 2",
+              "file": "2-_Steel.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "السبت 19 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "مراجعة وحل أمثلة (3)",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "منشآت معدنية",
+          "topics": [
+            {
+              "title": "Steel 3",
+              "file": "3-_Steel_2.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "الأحد 20 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "مراجعة وحل أمثلة (4)",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "منشآت معدنية",
+          "topics": [
+            {
+              "title": "Steel 4",
+              "file": "4-_Steel.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "الاثنين 21 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "مراجعة وحل أمثلة (5)",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "منشآت معدنية",
+          "topics": [
+            {
+              "title": "Steel Structures 1",
+              "file": "04_Steel_Structures__1.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "الثلاثاء 22 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "مراجعة وحل أمثلة (6)",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "منشآت معدنية",
+          "topics": [
+            {
+              "title": "جداول الكود",
+              "file": "04_Steel_Structures__1__Code___tables.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "الأربعاء 23 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "مراجعة وحل أمثلة (7)",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        },
+        {
+          "name": "منشآت معدنية",
+          "topics": [
+            {
+              "title": "امتحان الميدتيرم",
+              "file": "mid.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "title": "الخميس 24 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "مراجعة أخيرة وتلخيص القوانين",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "الجمعة 25 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "مراجعة أخيرة وتلخيص القوانين",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "السبت 26 ديسمبر",
+      "subjects": [
+        {
+          "name": "نقل ومرور",
+          "topics": [
+            {
+              "title": "مراجعة أخيرة وتلخيص القوانين",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "الأحد 27 ديسمبر",
+      "subjects": [
+        {
+          "name": "امتحان",
+          "topics": [
+            {
+              "title": "هندسة النقل والمرور (1) — 10 لـ 1",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "title": "الاثنين 28 ديسمبر",
+      "subjects": [
+        {
+          "name": "إدارة موارد بشرية",
+          "topics": [
+            {
+              "title": "مذاكرة المادة كلها",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "الثلاثاء 29 ديسمبر",
+      "subjects": [
+        {
+          "name": "امتحان",
+          "topics": [
+            {
+              "title": "إدارة الموارد البشرية — 10 لـ 12",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "title": "الأربعاء 30 ديسمبر",
+      "subjects": [
+        {
+          "name": "جيوتقنية",
+          "topics": [
+            {
+              "title": "سكشن 8",
+              "file": "geotechnical_engineer_sec_8.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "title": "الخميس 31 ديسمبر",
+      "subjects": [
+        {
+          "name": "جيوتقنية",
+          "topics": [
+            {
+              "title": "سكشن 9",
+              "file": "geotechnical_engineer_sec_9.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "الجمعة 1 يناير",
+      "subjects": [
+        {
+          "name": "جيوتقنية",
+          "topics": [
+            {
+              "title": "سكشن 10 + مراجعة أخيرة",
+              "file": "geotechnical_engineer_sec_10.pdf",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "title": "السبت 2 يناير",
+      "subjects": [
+        {
+          "name": "امتحان",
+          "topics": [
+            {
+              "title": "هندسة جيوتقنية — 10 لـ 1",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "title": "الأحد 3 يناير",
+      "subjects": [
+        {
+          "name": "منشآت معدنية",
+          "topics": [
+            {
+              "title": "مراجعة أخيرة: القوانين وخطوات الحل",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "title": "الاثنين 4 يناير",
+      "subjects": [
+        {
+          "name": "امتحان",
+          "topics": [
+            {
+              "title": "منشآت معدنية (1) — 10 لـ 1",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "title": "الثلاثاء 5 يناير",
+      "subjects": [
+        {
+          "name": "هيدروليكا",
+          "topics": [
+            {
+              "title": "س1 رسم: هامب وسامب + Profiles",
+              "file": "q1a + q1b PDF",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "title": "الأربعاء 6 يناير",
+      "subjects": [
+        {
+          "name": "هيدروليكا",
+          "topics": [
+            {
+              "title": "س2: القفزة الهيدروليكية",
+              "file": "q2 PDF",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "title": "الخميس 7 يناير",
+      "subjects": [
+        {
+          "name": "هيدروليكا",
+          "topics": [
+            {
+              "title": "س3: Gradually Varied Flow",
+              "file": "q3 PDF",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "title": "الجمعة 8 يناير",
+      "subjects": [
+        {
+          "name": "هيدروليكا",
+          "topics": [
+            {
+              "title": "س4: الطلمبات + مراجعة شاملة",
+              "file": "q4 PDF",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "title": "السبت 9 يناير",
+      "subjects": [
+        {
+          "name": "امتحان",
+          "topics": [
+            {
+              "title": "هيدروليكا — 10 لـ 1",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "title": "الأحد 10 يناير",
+      "subjects": [
+        {
+          "name": "تحليل منشآت بالحاسب",
+          "topics": [
+            {
+              "title": "مراجعة أخيرة",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "title": "الاثنين 11 يناير",
+      "subjects": [
+        {
+          "name": "امتحان",
+          "topics": [
+            {
+              "title": "تحليل منشآت باستخدام الحاسب الآلي — 10 لـ 1",
+              "file": "",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
