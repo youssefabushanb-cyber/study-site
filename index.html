@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدول المذاكرة</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #fdfdf8;
+    color: #1b2a6b;
+    line-height: 1.7;
+    padding: 16px 14px 40px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  h1 {
+    text-align: center;
+    font-size: 26px;
+    color: #b03030;
+    margin: 8px 0 4px;
+  }
+  .day-title {
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 2px;
+  }
+  .day-date {
+    text-align: center;
+    color: #7a84a8;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .nav button {
+    flex: 1;
+    font: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 13px 8px;
+    border: 2px solid #1b2a6b;
+    border-radius: 12px;
+    background: #fff;
+    color: #1b2a6b;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav button:active { background: #e8eefc; }
+  .nav button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .subject {
+    background: #fff;
+    border: 1px solid #d7def2;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .subject h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #e8eefc;
+    padding-bottom: 6px;
+  }
+  .topic {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #e3e8f5;
+    cursor: pointer;
+  }
+  .topic:last-child { border-bottom: none; }
+  .topic input[type="checkbox"] {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    margin-top: 2px;
+    accent-color: #1b2a6b;
+    cursor: pointer;
+  }
+  .topic .text { flex: 1; }
+  .topic .title { font-size: 17px; }
+  .topic.done .title {
+    text-decoration: line-through;
+    color: #9aa3c0;
+  }
+  .topic .meta {
+    font-size: 13.5px;
+    color: #7a84a8;
+  }
+  .summary {
+    margin-top: 26px;
+    background: #fff;
+    border: 1px solid #d7def2;
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .summary h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+  }
+  .progress-row { margin-bottom: 14px; }
+  .progress-row:last-child { margin-bottom: 2px; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15.5px;
+    margin-bottom: 4px;
+  }
+  .bar {
+    height: 14px;
+    background: #e8eefc;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .bar .fill {
+    height: 100%;
+    background: #1b2a6b;
+    border-radius: 8px;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .empty {
+    text-align: center;
+    font-size: 18px;
+    padding: 40px 16px;
+    color: #7a84a8;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<h1>جدول المذاكرة</h1>
+<div class="day-title" id="dayTitle"></div>
+<div class="day-date" id="dayDate"></div>
+
+<div class="nav hidden" id="nav">
+  <button id="prevBtn" type="button">اليوم اللي قبله</button>
+  <button id="nextBtn" type="button">بكرة</button>
+</div>
+
+<div id="dayContent"></div>
+<div class="empty hidden" id="emptyMsg"></div>
+
+<div class="summary hidden" id="summary">
+  <h2>تقدمك في كل مادة</h2>
+  <div id="progressList"></div>
+</div>
+
+<script>
+"use strict";
+
+var STORAGE_KEY = "study-site-checked-v1";
+var days = [];
+var currentIndex = 0;
+var checked = loadChecked();
+
+function loadChecked() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveChecked() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checked));
+  } catch (e) { /* storage unavailable: ignore */ }
+}
+
+function topicKey(date, subjectName, topicTitle) {
+  return date + "|" + subjectName + "|" + topicTitle;
+}
+
+function todayStr() {
+  var d = new Date();
+  var m = String(d.getMonth() + 1).padStart(2, "0");
+  var day = String(d.getDate()).padStart(2, "0");
+  return d.getFullYear() + "-" + m + "-" + day;
+}
+
+function pickStartIndex() {
+  var today = todayStr();
+  for (var i = 0; i < days.length; i++) {
+    if (days[i].date === today) return i;
+  }
+  for (var j = 0; j < days.length; j++) {
+    if (days[j].date > today) return j; /* nearest upcoming */
+  }
+  return days.length - 1; /* all passed: last day */
+}
+
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function renderDay() {
+  var day = days[currentIndex];
+  document.getElementById("dayTitle").textContent = day.title || day.date;
+  document.getElementById("dayDate").textContent = day.date;
+
+  var container = document.getElementById("dayContent");
+  container.innerHTML = "";
+
+  var subjects = day.subjects || [];
+  if (subjects.length === 0) {
+    container.appendChild(el("div", "empty", "مفيش مواد متسجلة في اليوم ده."));
+  }
+
+  subjects.forEach(function (subject) {
+    var box = el("section", "subject");
+    box.appendChild(el("h2", null, subject.name));
+
+    var topics = subject.topics || [];
+    if (topics.length === 0) {
+      box.appendChild(el("div", "empty", "مفيش مواضيع متسجلة في المادة دي."));
+    }
+
+    topics.forEach(function (topic) {
+      var key = topicKey(day.date, subject.name, topic.title);
+      var label = el("label", "topic" + (checked[key] ? " done" : ""));
+
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!checked[key];
+      cb.addEventListener("change", function () {
+        if (cb.checked) {
+          checked[key] = true;
+        } else {
+          delete checked[key];
+        }
+        saveChecked();
+        label.classList.toggle("done", cb.checked);
+        renderProgress();
+      });
+
+      var textWrap = el("span", "text");
+      textWrap.appendChild(el("span", "title", topic.title));
+      var metaParts = [];
+      if (topic.file) metaParts.push(topic.file);
+      if (topic.pages) metaParts.push("صفحات " + topic.pages);
+      if (metaParts.length) {
+        textWrap.appendChild(document.createElement("br"));
+        textWrap.appendChild(el("span", "meta", metaParts.join(" — ")));
+      }
+
+      label.appendChild(cb);
+      label.appendChild(textWrap);
+      box.appendChild(label);
+    });
+
+    container.appendChild(box);
+  });
+
+  document.getElementById("prevBtn").disabled = currentIndex <= 0;
+  document.getElementById("nextBtn").disabled = currentIndex >= days.length - 1;
+}
+
+function renderProgress() {
+  var totals = {}; /* subject name -> {done, total} across ALL days */
+  var order = [];
+  days.forEach(function (day) {
+    (day.subjects || []).forEach(function (subject) {
+      if (!totals[subject.name]) {
+        totals[subject.name] = { done: 0, total: 0 };
+        order.push(subject.name);
+      }
+      (subject.topics || []).forEach(function (topic) {
+        totals[subject.name].total++;
+        if (checked[topicKey(day.date, subject.name, topic.title)]) {
+          totals[subject.name].done++;
+        }
+      });
+    });
+  });
+
+  var list = document.getElementById("progressList");
+  list.innerHTML = "";
+  order.forEach(function (name) {
+    var t = totals[name];
+    var pct = t.total ? Math.round((t.done / t.total) * 100) : 0;
+
+    var row = el("div", "progress-row");
+    var label = el("div", "progress-label");
+    label.appendChild(el("span", null, name));
+    label.appendChild(el("span", null, t.done + " / " + t.total + " (" + pct + "٪)"));
+    row.appendChild(label);
+
+    var bar = el("div", "bar");
+    var fill = el("div", "fill");
+    fill.style.width = pct + "%";
+    bar.appendChild(fill);
+    row.appendChild(bar);
+
+    list.appendChild(row);
+  });
+
+  document.getElementById("summary").classList.toggle("hidden", order.length === 0);
+}
+
+function showEmpty(message) {
+  document.getElementById("dayTitle").textContent = "";
+  document.getElementById("dayDate").textContent = "";
+  document.getElementById("nav").classList.add("hidden");
+  document.getElementById("summary").classList.add("hidden");
+  var msg = document.getElementById("emptyMsg");
+  msg.textContent = message;
+  msg.classList.remove("hidden");
+}
+
+document.getElementById("prevBtn").addEventListener("click", function () {
+  if (currentIndex > 0) { currentIndex--; renderDay(); }
+});
+document.getElementById("nextBtn").addEventListener("click", function () {
+  if (currentIndex < days.length - 1) { currentIndex++; renderDay(); }
+});
+
+fetch("data.json")
+  .then(function (res) {
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  })
+  .then(function (data) {
+    days = (data && Array.isArray(data.days)) ? data.days : [];
+    days = days.filter(function (d) { return d && d.date; });
+    days.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    if (days.length === 0) {
+      showEmpty("الجدول فاضي لسه — املأ ملف data.json بالأيام والمواضيع وهيظهر هنا.");
+      return;
+    }
+    document.getElementById("nav").classList.remove("hidden");
+    currentIndex = pickStartIndex();
+    renderDay();
+    renderProgress();
+  })
+  .catch(function () {
+    showEmpty("مش قادر أقرأ ملف data.json — اتأكد إنه موجود جنب الصفحة وإن صيغته سليمة.");
+  });
+</script>
+</body>
+</html>
